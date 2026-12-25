@@ -1,0 +1,51 @@
+Volume m = SUM(Remit[Volume])
+
+BD m = SUM(Remit[BusinessM])
+
+TD m = SUM(Remit[TechM])
+
+Reversals m = SUM(Remit[Reversals])
+
+Gap m = SUM(Remit[UnconfirmedM])
+
+Members = DISTINCTCOUNT(Remit[Member])
+
+Approval = DIVIDE(SUM(Remit[PassM]),[Volume m])
+
+BD rate = DIVIDE([BD m],[Volume m])
+
+TD rate = DIVIDE([TD m],[Volume m])
+
+Rev success = DIVIDE([Reversals m]-[Gap m],[Reversals m])
+
+Delta pp = SELECTEDVALUE(Remit[ChangePP])
+
+Flags = CALCULATE(COUNTROWS(Remit),KEEPFILTERS(Remit[Signal]="Up 0.50 pp+"))+0
+
+Reviews = CALCULATE(COUNTROWS(Remit),KEEPFILTERS(Remit[Owner]<>"Monitor"))+0
+
+Review TD m = CALCULATE([TD m],KEEPFILTERS(Remit[Owner]<>"Monitor"))
+
+Review gap m = CALCULATE([Gap m],KEEPFILTERS(Remit[Owner]<>"Monitor"))
+
+At 5 pct = [TD m]*5/100
+
+At 10 pct = [TD m]*10/100
+
+At 20 pct = [TD m]*20/100
+
+Network m = SUM(MacroUPI[Volume])
+
+INR crore = SUM(MacroUPI[Crore])
+
+Daily m = AVERAGE(MacroUPI[Daily])
+
+Ticket INR = DIVIDE([INR crore]*10,[Network m])
+
+Daily MoM = SELECTEDVALUE(MacroUPI[Growth])
+
+Live banks = MAX(MacroUPI[Banks])
+
+Months = COUNTROWS(MacroUPI)
+
+Peak daily m = MAX(MacroUPI[Daily])

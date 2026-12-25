@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "UPILab"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "95a39cf6-6236-4c16-a1ac-236de30e5065"
+  }
+}

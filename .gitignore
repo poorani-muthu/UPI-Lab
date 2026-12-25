@@ -1,0 +1,4 @@
+outputs/*.sqlite
+**/.pbi/
+*.tmp
+__pycache__/

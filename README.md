@@ -1,34 +1,53 @@
-﻿## Explore the project
+# UPI Lab | Which payment partners should operations review first?
 
-[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-View_Interactive_Report-00796B)](https://poorani-muthu.github.io/UPI-Lab/)
+**[Explore the seven interactive dashboards](https://poorani-muthu.github.io/UPI-Lab/)** · [Download the Power BI report](https://raw.githubusercontent.com/poorani-muthu/UPI-Lab/main/UPI-Payment-Reliability.pbix) · [Review the SQL](sql/) · [See the data sources](SOURCES.md)
 
-[Download Power BI Report](./UPI-Payment-Reliability.pbix) | [View SQL Analysis](./sql/) | [Python Pipeline](./run.py)
+Poorani Muthu · Payments analytics · Python, SQLite, Power BI, Power Query and DAX
 
-**Tools:** Python | SQL | SQLite | Power BI | DAX | Power Query
+**Seven of the 50 remitter members accounted for 63.2% of estimated technical declines in August 2025.** I built a review queue that gives engineering and reversal operations a shared starting point. The seven members accounted for 71.34 million of the estimated 112.82 million technical declines in the published top 50.
 
----
+## A one-minute walkthrough
 
-# UPI Lab | Which remitter members should operations review first?
+1. Open **Benchmark** and search for `Bank Of India`. Find the exact row because the search also matches longer names. Its technical decline rate rose from 0.99% in May to 4.32% in August, a 3.33 percentage point increase.
+2. Click **Reset** and open **Declines**. Bank of India and State Bank of India together accounted for about 43% of estimated technical declines. Compare their rates alongside their transaction volumes.
+3. Open **Action plan**. Three members qualify for both reviews. Start with Bank of India and request incident logs, response codes and final reversal postings before assigning a cause.
 
-Historical UPI reliability case study by Poorani Muthu. I used Python, SQLite, Power Query and DAX to separate remitter volume, technical decline rates and debit reversal performance.
+## How I prioritised the work
 
-**August 2025 decision** — Start with Bank Of India. Its published technical decline rate rose from 0.99% in May to 4.32% in August. Multiplying its August volume of 605.10 million by 4.32% gives about 26.14 million technical declines. Ask for incident logs and reversal posting records. The public data cannot establish fault or final customer outcomes.
+I ranked members separately by estimated technical declines and by the estimated gap in successful debit reversals. The five largest on each list yielded [seven distinct members](outputs/shortlist.csv) after accounting for three overlaps.
 
-| August finding | Operational use |
+| Proposed owner | August 2025 members | Evidence to request |
+|---|---|---|
+| Joint review | Bank of India, Union Bank of India, India Post Payments Bank | Incident windows and final posting status |
+| Engineering | State Bank of India, Baroda U.P. Bank | Timeout, response code and retry logs |
+| Reversal operations | Indian Bank, Indian Overseas Bank | Reversal ageing and posting records |
+
+## What the seven pages show
+
+| Page | Finding or decision |
 |---|---|
-| 112.82m estimated technical declines across the top 50 | Size the engineering review |
-| 20 of 49 comparable members up at least 0.50 percentage points | Review changes at member level |
-| 7 members in the union of two top-five lists | Coordinate engineering and reversal operations |
-| 11.28m incremental approvals under a 10% conversion assumption | Test a hypothesis in a pilot |
+| Overview | Volume-weighted approval was 92.49% across the August top 50. |
+| Benchmark | 20 of 49 members with a prior match saw technical decline rates rise by at least 0.50 percentage points. |
+| Declines | Separating business declines (6.97%) from technical declines (0.54%) helps route investigations. |
+| Reversals | 49 of 50 members reported a reversal count. Weighted success was 81.91% across 67.20 million reported reversals. |
+| Trends | National daily volume grew 2.78% from July to August, reaching 645.43 million transactions per day. |
+| Opportunity | If 10% of technical declines converted to approvals, the model estimates 11.28 million additional approvals. This is a scenario, not a measured gain. |
+| Action plan | Seven proposed reviews cover 63.2% of estimated technical declines in the cohort. |
 
-## Reproduce
+## Method and limits
 
-Download and extract the project. Run `python run.py` with Python 3.11+ or double-click START_WINDOWS.cmd. No additional packages needed. Open [the browser dashboard](docs/index.html) locally. Open [UPILab.pbip](powerbi/UPILab.pbip) with its sibling directories intact, then Refresh. See [the guide](UPI-Guide.pdf) for checks and publication steps.
+- **Coverage.** The [150 remitter records](data/members.csv) cover March, May and August 2025. August comes from NPCI's published table and the earlier snapshots come from HelloBanker's reproductions. The [national series](data/network.csv) covers January through August. National product totals and top-50 remitter volumes have different scopes and are analysed separately.
+- **Calculations.** I multiplied reported volume by the published technical decline rate to estimate counts. For the reversal gap, I multiplied reported reversals by one minus the success rate. A missing reversal count stays blank. Published rounding affects both estimates.
+- **Interpretation.** The watchlist compares the previous available observation for the same member name. Its threshold and the top-five rule are analytical choices. Aggregate data cannot establish fault, final customer losses or the effect of a proposed intervention.
 
-- [Inputs and source notes](SOURCES.md) cover 150 member snapshots and eight national months.
-- [SQL](sql/) builds member history, weighted rates, scenarios and review lists. [Python](run.py) validates extracts, exports CSVs, writes SQLite and refreshes the embedded report data.
-- [Measures](powerbi/measures.dax) document the calculations already in the report. The two tables are intentionally independent.
-- [Outputs](outputs/) include a proposed shortlist. Ranks use the full monthly cohort and remain fixed under filtering.
+## Reproduce the analysis
 
-**Limitations** — Handled as a frozen historical extract. Member snapshots skip months and the top 50 can change. Calculated counts inherit published rounding. National totals use a separate series. Escalation rules and scenarios are analytical choices. No individual transactions, personal data or verified financial losses are represented.
+The browser dashboard works without a sign-in. To rebuild locally, download and extract the repository, then run the following from its root with Python 3.11 or later. Close Power BI first.
 
+```powershell
+python run.py
+```
+
+On Windows, you can also double-click `START_WINDOWS.cmd`. The [pipeline](run.py) runs 12 checks, writes the [CSV outputs](outputs/) and local SQLite database, regenerates the HTML dashboard and updates the embedded Power Query tables in the project.
+
+Open [UPILab.pbip](powerbi/UPILab.pbip) with both sibling folders intact and select **Refresh**. The downloadable PBIX is a separate saved snapshot. See the [26 DAX measures](powerbi/measures.dax), [SQL calculations](sql/01_metrics.sql), [decision rules](sql/02_decisions.sql) and [setup guide](UPI-Guide.pdf).

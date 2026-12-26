@@ -1,6 +1,7 @@
 # UPI Lab | Which payment partners should operations review first?
+[![View Dashboard](https://img.shields.io/badge/View_Dashboard-00796B?style=for-the-badge&logo=github&logoColor=white)](https://poorani-muthu.github.io/UPI-Lab/)
 
-**[Explore the seven interactive dashboards](https://poorani-muthu.github.io/UPI-Lab/)** · [Download the Power BI report](https://raw.githubusercontent.com/poorani-muthu/UPI-Lab/main/UPI-Payment-Reliability.pbix) · [Review the SQL](sql/) · [See the data sources](SOURCES.md)
+[Download the Power BI report](https://raw.githubusercontent.com/poorani-muthu/UPI-Lab/main/UPI-Payment-Reliability.pbix) · [Review the SQL](sql/) · [See the data sources](SOURCES.md)
 
 Poorani Muthu · Payments analytics · Python, SQLite, Power BI, Power Query and DAX
 
